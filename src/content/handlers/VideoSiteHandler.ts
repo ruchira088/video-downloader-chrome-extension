@@ -23,6 +23,12 @@ export interface VideoSiteHandler {
   isVideoPage: (document: Document) => boolean
 
   buttonContainer: (document: Document) => HTMLElement | null
+
+  /**
+   * The child of the button container that the download section is inserted before. Without one, or when it returns
+   * null, the section is appended to the end of the container.
+   */
+  buttonAnchor?: (buttonContainer: HTMLElement) => Element | null
 }
 
 export const videoSiteHandlers: VideoSiteHandler[] = [

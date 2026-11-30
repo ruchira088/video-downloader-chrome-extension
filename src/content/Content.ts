@@ -46,14 +46,14 @@ const run = async (document: Document, url: string): Promise<boolean> => {
   if (videoSiteHandler.isVideoPage(document) && !downloadSectionExistsForUrl(document, url)) {
     removeDownloadSectionIfExists(document)
     const [downloadSection, downloadButton] = createDownloadSection(document, url)
-    const buttonContainer: Element | null = videoSiteHandler.buttonContainer(document)
+    const buttonContainer: HTMLElement | null = videoSiteHandler.buttonContainer(document)
     downloadButton.disabled = true
 
     if (buttonContainer === null) {
       return false
     }
 
-    buttonContainer.appendChild(downloadSection)
+    buttonContainer.insertBefore(downloadSection, videoSiteHandler.buttonAnchor?.(buttonContainer) ?? null)
 
     await initializeElements(downloadSection, downloadButton, url)
     return true

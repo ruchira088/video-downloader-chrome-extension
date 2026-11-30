@@ -136,7 +136,7 @@ const SITES: SiteFixture[] = [
     handler: freePornVideosVideoSiteHandler,
     videoUrls: ["https://www.freepornvideos.xxx/videos/12345/some-video-title/"],
     nonVideoUrls: ["https://www.freepornvideos.xxx/", "https://www.freepornvideos.xxx/latest-updates/"],
-    videoPageHtml: `<div class="player"><div class="video-js"><video class="vjs-tech"></video></div></div><div id="tab_video_info"><div class="headline" data-expected-container="true"><h1>Title</h1></div></div>`,
+    videoPageHtml: `<div class="player"><div class="video-js"><video class="vjs-tech"></video></div></div><div id="tab_video_info" data-expected-container="true"><div class="headline"><h1>Title</h1></div><div class="block-details" data-expected-anchor="true"></div></div>`,
   },
 ]
 
@@ -194,6 +194,16 @@ describe.each(SITES)("$name", ({ handler, videoUrls, nonVideoUrls, videoPageHtml
 
     expect(handler.isVideoPage(document)).toBe(true)
     expect(handler.buttonContainer(document)?.dataset.expectedContainer).toBe("true")
+  })
+
+  it("places the download section before its anchor, or at the end of the container without one", () => {
+    const buttonContainer = handler.buttonContainer(parseDocument(videoPageHtml))
+    const anchor = buttonContainer === null ? null : (handler.buttonAnchor?.(buttonContainer) ?? null)
+
+    expect(anchor?.getAttribute("data-expected-anchor") ?? null).toBe(
+      videoPageHtml.includes("data-expected-anchor") ? "true" : null,
+    )
+    if (anchor !== null) expect(anchor.parentElement).toBe(buttonContainer)
   })
 
   it("does not recognise an unrelated page", () => {

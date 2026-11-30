@@ -5,7 +5,12 @@ class FreePornVideosVideoSiteHandler implements VideoSiteHandler {
   readonly hostnames: string[] = ["www.freepornvideos.xxx"]
 
   buttonContainer(document: Document): HTMLElement | null {
-    return document.querySelector("#tab_video_info .headline")
+    return document.querySelector("#tab_video_info")
+  }
+
+  // Between the title (.headline) and the channel, network and category details (.block-details)
+  buttonAnchor(buttonContainer: HTMLElement): Element | null {
+    return buttonContainer.querySelector(":scope > .block-details")
   }
 
   isMatch(url: URL): boolean {
