@@ -8,6 +8,7 @@ import xhamsterVideoSiteHandler from "./XHamsterVideoSiteHandler"
 import xfreeHdVideoSiteHandler from "./XFreeHdVideoSiteHandler"
 import sxyPrnVideoSiteHandler from "./SxyPrnVideoSiteHandler"
 import freshPornoVideoSiteHandler from "./FreshPornoVideoSiteHandler"
+import freePornVideosVideoSiteHandler from "./FreePornVideosVideoSiteHandler"
 import {
   hclipsVideoSiteHandler,
   hdZogVideoSiteHandler,
@@ -129,6 +130,13 @@ const SITES: SiteFixture[] = [
     videoUrls: ["https://freshporno.net/videos/12345/some-video-title/"],
     nonVideoUrls: ["https://freshporno.net/"],
     videoPageHtml: `<div id="kt_player"></div><div class="video-info"><div class="title-holder" data-expected-container="true"></div></div>`,
+  },
+  {
+    name: "FreePornVideos",
+    handler: freePornVideosVideoSiteHandler,
+    videoUrls: ["https://www.freepornvideos.xxx/videos/12345/some-video-title/"],
+    nonVideoUrls: ["https://www.freepornvideos.xxx/", "https://www.freepornvideos.xxx/latest-updates/"],
+    videoPageHtml: `<div class="player"><div class="video-js"><video class="vjs-tech"></video></div></div><div id="tab_video_info"><div class="headline" data-expected-container="true"><h1>Title</h1></div></div>`,
   },
 ]
 

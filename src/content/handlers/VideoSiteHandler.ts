@@ -13,6 +13,7 @@ import {
 } from "./TxxxNetworkVideoSiteHandler"
 import sxyPrnVideoSiteHandler from "./SxyPrnVideoSiteHandler"
 import freshPornoVideoSiteHandler from "./FreshPornoVideoSiteHandler"
+import freePornVideosVideoSiteHandler from "./FreePornVideosVideoSiteHandler"
 
 export interface VideoSiteHandler {
   hostnames: string[]
@@ -38,6 +39,7 @@ export const videoSiteHandlers: VideoSiteHandler[] = [
   uporniaVideoSiteHandler,
   sxyPrnVideoSiteHandler,
   freshPornoVideoSiteHandler,
+  freePornVideosVideoSiteHandler,
 ]
 
 export const isSupportedHost = (hostname: string): boolean =>
