@@ -35,6 +35,8 @@
   margin-top: 1em;
 
   button {
+    // Set explicitly: sites style the same class names, e.g. FreePornVideos hides every ".download" element
+    display: inline-block;
     appearance: none;
     border: none;
     padding: 7px 16px;
